@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Los monitos 🐵💕</title>
+<style>
+:root{--rosa:#ff8fb1;--crema:#fff4e6;--noche:#2b2250}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:"Trebuchet MS",system-ui,sans-serif;color:var(--noche);background:var(--crema);overflow-x:hidden}
+#prog{position:fixed;top:0;left:0;height:5px;width:0;background:linear-gradient(90deg,#ff8fb1,#ffd166,#9ad0f5);z-index:99}
+.escena{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.1rem;padding:2.5rem 1.2rem;text-align:center;position:relative;overflow:hidden}
+h1,h2{font-size:clamp(1.6rem,5vw,2.8rem);line-height:1.15}
+p{font-size:clamp(1rem,2.6vw,1.3rem);max-width:36rem;line-height:1.55}
+.mono{font-size:clamp(4.5rem,16vw,8rem);display:inline-block;position:relative;line-height:1;cursor:pointer;user-select:none}
+.mono .x{position:absolute;font-size:.35em;top:-.1em;right:-.2em}
+.reveal{opacity:0;transform:translateY(40px);transition:1s}
+.vis .reveal{opacity:1;transform:none}
+.vis .reveal:nth-child(2){transition-delay:.2s}.vis .reveal:nth-child(3){transition-delay:.4s}.vis .reveal:nth-child(4){transition-delay:.6s}
+.btn{font:inherit;font-size:1.05rem;padding:.8rem 1.5rem;border:0;border-radius:2rem;background:var(--rosa);color:#fff;cursor:pointer;box-shadow:0 5px 0 #d35d86}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #d35d86}
+.late{animation:late 1.2s infinite}@keyframes late{50%{transform:scale(1.12)}}
+.flecha{font-size:2rem;animation:baja 1.5s infinite}@keyframes baja{50%{transform:translateY(12px)}}
+.flota{animation:flota 3s ease-in-out infinite alternate}@keyframes flota{to{transform:translateY(-14px)}}
+
+/* frases */
+.frase{background:radial-gradient(circle at 50% 50%,#3b2d73,#1a1236);color:#f5e9ff;min-height:80vh}
+.frase blockquote{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:clamp(1.3rem,4.2vw,2.3rem);max-width:40rem;line-height:1.45;min-height:6rem}
+.frase blockquote::after{content:"|";animation:parpadea .8s infinite}
+@keyframes parpadea{50%{opacity:0}}
+.frase small{opacity:.6;letter-spacing:.2em}
+.estrella{position:absolute;background:#fff;border-radius:50%;animation:titila 3s infinite}
+@keyframes titila{50%{opacity:.15}}
+
+/* 1 */
+#s1{background:linear-gradient(#5b5f8a,#9a9ec4);color:#fff}
+.nube{position:absolute;font-size:5rem;opacity:.55;animation:nube 14s linear infinite}
+@keyframes nube{from{transform:translateX(-20vw)}to{transform:translateX(120vw)}}
+.lluvia{position:absolute;top:-2rem;animation:cae 3s linear infinite;opacity:.7}
+@keyframes cae{to{transform:translateY(110vh)}}
+#m1{animation:tiembla .35s infinite;animation-play-state:paused}
+@keyframes tiembla{25%{transform:translate(calc(var(--t,0)*-.06px),2px) rotate(calc(var(--t,0)*-.04deg))}75%{transform:translate(calc(var(--t,0)*.06px),-2px) rotate(calc(var(--t,0)*.04deg))}}
+input[type=range]{width:min(80vw,22rem);accent-color:#ff8fb1}
+.rompe{position:absolute;font-size:2rem;animation:sube1 4s ease-in infinite}
+@keyframes sube1{from{opacity:1}to{opacity:0;transform:translateY(-130px) rotate(25deg)}}
+
+/* 2 */
+#s2{background:linear-gradient(#ffe29a,#ffb199)}
+.salta{animation:salta .55s ease-in-out infinite alternate}
+@keyframes salta{to{transform:translateY(-35px) rotate(6deg)}}
+.globo{display:inline-block;background:#fff;border-radius:1.2rem;padding:.6rem 1rem;margin:.25rem;box-shadow:0 4px 0 rgba(0,0,0,.12);cursor:pointer;transition:.2s}
+.globo:hover{transform:scale(1.1) rotate(-3deg);background:#ffe3ee}
+
+/* 3 mall */
+#s3{background:linear-gradient(#e7dcff,#c5e4ff)}
+.camino{position:relative;width:100%;height:8rem;border-bottom:6px dashed #8f83c9}
+.camina{position:absolute;bottom:.4rem;font-size:4rem;animation:cruza 9s linear infinite}
+.camina.b{animation-delay:.9s}
+@keyframes cruza{from{left:-15%}to{left:100%}}
+.letrero{font-size:2.6rem;letter-spacing:.5rem}
+
+/* 4 tienda */
+#s4{background:linear-gradient(#ffd1f0,#ffe9f7)}
+.estante{display:flex;flex-wrap:wrap;gap:.8rem;justify-content:center}
+.sq{font-size:3.4rem;cursor:pointer;border:0;background:none;transition:transform .15s}
+.sq:active{transform:scale(1.5,.5)}
+.sq:hover{animation:gel .5s}
+@keyframes gel{30%{transform:scale(1.3,.7)}60%{transform:scale(.85,1.2)}}
+#cesta{font-size:2rem;min-height:3rem;background:#fff;border-radius:1rem;padding:.5rem 1rem;box-shadow:0 4px 0 #f3b6dc}
+
+/* 5 viaje */
+#s5{background:linear-gradient(#9ad0f5,#fdf0d5);user-select:none}
+.pista{position:relative;width:min(94vw,44rem);height:11rem;border-bottom:8px solid #5c8a4f;overflow:hidden;background:rgba(255,255,255,.35);border-radius:1rem 1rem 0 0}
+#viajero{position:absolute;left:12%;bottom:0;font-size:4rem;transition:bottom .3s ease-out}
+#viajero.up{bottom:5.2rem}
+.obs{position:absolute;bottom:0;font-size:3rem}
+#msgv{min-height:2rem;font-weight:bold}
+
+/* 6 sola */
+#s6{background:linear-gradient(#fbe3e8,#e9d5ff)}
+.orbita{position:relative;width:min(88vw,22rem);height:min(88vw,22rem);margin:auto}
+.orbita .mono{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+.tarea{position:absolute;left:50%;top:50%;background:#fff;border:0;border-radius:1rem;padding:.4rem .7rem;font:inherit;font-size:.85rem;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.15);animation:gira 14s linear infinite;transform-origin:0 0}
+@keyframes gira{from{transform:rotate(var(--a)) translate(9rem) rotate(calc(-1*var(--a)))}to{transform:rotate(calc(var(--a) + 360deg)) translate(9rem) rotate(calc(-1*(var(--a) + 360deg)))}}
+.tarea.hecha{background:#d7f5dd;text-decoration:line-through}
+
+/* 7 piensa */
+#s7{background:linear-gradient(#1e2a5a,#46357f);color:#fff}
+.luna{position:absolute;top:8%;right:10%;font-size:4rem;animation:flota 5s ease-in-out infinite alternate}
+.pens{display:flex;flex-wrap:wrap;gap:.7rem;justify-content:center;max-width:36rem}
+.pens button{font:inherit;border:0;border-radius:1.4rem;padding:.7rem 1rem;background:rgba(255,255,255,.14);color:#fff;cursor:pointer;transition:.4s;backdrop-filter:blur(4px)}
+.pens button.on{background:#ff8fb1;transform:scale(1.06)}
+
+/* 8 meses */
+#s8{background:linear-gradient(#cdeffd,#fff1d6)}
+.escenario{position:relative;width:min(94vw,44rem);height:9rem;border-bottom:6px dashed #8ab6d6}
+#ella{position:absolute;right:6%;bottom:.3rem;font-size:3.6rem;transition:.4s}
+#el{position:absolute;left:4%;bottom:.3rem;font-size:3.6rem;transition:left .5s}
+#caja{position:absolute;bottom:3.8rem;font-size:2.4rem;transition:.5s}
+.barra{width:min(86vw,28rem);height:1.6rem;border-radius:1rem;background:#fff;overflow:hidden;display:flex;box-shadow:inset 0 2px 4px rgba(0,0,0,.15)}
+#bElla{background:#ff8fb1;transition:.5s;color:#fff;font-size:.9rem;line-height:1.6rem}
+#bEl{background:#ffd166;transition:.5s;font-size:.9rem;line-height:1.6rem;flex:1}
+#txtm{min-height:4.5rem}
+
+/* 9 carta */
+#s9{background:radial-gradient(circle,#5a3fa0,#1d1538);color:#fff}
+#sobre{font-size:6rem;cursor:pointer;transition:.5s;animation:flota 2.5s ease-in-out infinite alternate}
+#sobre.abierto{transform:scale(.6);animation:none;opacity:.5}
+#carta{background:#fff9ec;color:#4a3a2a;font-family:Georgia,serif;text-align:left;border-radius:1rem;padding:1.4rem;max-width:34rem;line-height:1.7;max-height:0;opacity:0;overflow:hidden;transition:max-height 1.5s,opacity 1s,padding .5s;padding-block:0;box-shadow:0 12px 30px rgba(0,0,0,.4)}
+#carta.v{max-height:60rem;opacity:1;padding-block:1.4rem}
+
+
+.esp{width:5rem;height:5rem;background:#ffd93b;border:0;border-radius:.8rem;position:relative;cursor:pointer;box-shadow:0 5px 0 #d4a92a;transform:rotate(var(--r));transition:transform .15s}
+.esp:active{transform:rotate(var(--r)) scale(1.45,.5)}
+.esp i{position:absolute;background:#e3b92c;border-radius:50%}.o1{width:.7rem;height:.7rem;top:.3rem;left:.4rem}.o2{width:.5rem;height:.5rem;top:.5rem;right:.5rem}.o3{width:.6rem;height:.6rem;bottom:.3rem;right:.9rem}
+.oj{position:absolute;top:1rem;left:0;right:0;display:flex;justify-content:center;gap:.3rem}
+.oj b{width:1.3rem;height:1.3rem;background:#fff;border-radius:50%;border:2px solid #333;position:relative}
+.oj b::after{content:"";position:absolute;width:.5rem;height:.5rem;background:#2b6fd1;border-radius:50%;top:.3rem;left:.3rem}
+.bo{position:absolute;bottom:.6rem;left:1.3rem;width:2.4rem;height:1rem;border-bottom:3px solid #8b4513;border-radius:0 0 2rem 2rem}
+#prem{min-height:2rem;font-weight:bold;color:#c2185b}
+#s10{background:linear-gradient(#fff0f6,#ffe3c2)}
+#cono{font-size:5rem;cursor:pointer;border:0;background:none}
+#torre{display:flex;flex-direction:column-reverse;align-items:center;min-height:9rem;font-size:3rem;line-height:.75}
+#torre span{animation:cae2 .5s ease-in}
+@keyframes cae2{from{transform:translateY(-120px);opacity:0}}
+#s11{background:linear-gradient(#ffd9e2,#ffb3c7)}
+#cor11{font-size:3rem;transition:font-size .1s;line-height:1;user-select:none}
+#b11{touch-action:none;user-select:none}
+#s12{background:linear-gradient(#e0f7d4,#fdf6c8)}
+.jardin{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem}
+.mata{font-size:3.2rem;border:0;background:#c99a6b;border-radius:1rem;padding:.4rem .8rem;cursor:pointer;box-shadow:0 4px 0 #9b7248;transition:transform .2s}
+.mata:hover{transform:translateY(-4px)}
+#s13{background:radial-gradient(#2a2a6b,#0d0b25);color:#fff;cursor:crosshair}
+.deseo{position:absolute;font-size:1.8rem;animation:fuga 1.4s forwards;pointer-events:none}
+@keyframes fuga{from{transform:translate(0,0)}to{transform:translate(-140px,90px);opacity:0}}
+#lista13{display:flex;flex-direction:column;gap:.4rem;font-family:Georgia,serif;font-style:italic;min-height:7rem}
+#s14{background:linear-gradient(#fff1d6,#ffd9c7)}
+.prom{display:block;width:min(90vw,26rem);margin:.3rem auto;font:inherit;border:0;border-radius:1rem;padding:.8rem 1rem;background:#fff;cursor:pointer;text-align:left;box-shadow:0 3px 0 rgba(0,0,0,.12);transition:.3s}
+.prom.ok{background:#ffe3ee;transform:scale(1.04)}.prom.ok::before{content:"✅ "}
+#s15{background:linear-gradient(#7ec8f5,#e6f6ff 70%,#4a90c2 70%);overflow:hidden}
+#av{position:absolute;left:-12%;top:30%;font-size:4rem}
+#av.vuela{animation:vv 6s ease-in-out forwards}
+@keyframes vv{to{left:110%;top:12%;transform:rotate(-12deg)}}
+.cn{position:absolute;font-size:3rem;opacity:.9}
+.corazon{position:fixed;pointer-events:none;animation:sube linear forwards;z-index:98}
+@keyframes sube{to{transform:translateY(-110vh) rotate(30deg);opacity:0}}
+.estela{position:fixed;pointer-events:none;z-index:98;animation:desv 1s forwards}
+@keyframes desv{to{transform:translateY(-30px) scale(.3);opacity:0}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:0s!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+
+<section class="escena vis" id="s0" style="background:linear-gradient(160deg,#ffd6e7,#ffe9c7)">
+  <h1 class="reveal">Una historia de dos monitos 🐵💕</h1>
+  <div class="reveal" style="display:flex;gap:1rem;align-items:flex-end">
+    <span class="mono late">🐵<span class="x">🎀</span></span>
+    <span class="mono late" style="animation-delay:.3s">🐵<span class="x">🧢</span></span>
+  </div>
+  <p class="reveal">Toca a los monitos, mueve el dedo por la pantalla y baja despacito. Esta historia se vive, no solo se lee.</p>
+  <div class="flecha">⬇️</div>
+</section>
+
+<section class="escena" id="s1">
+  <span class="nube" style="top:8%">☁️</span><span class="nube" style="top:25%;animation-delay:-6s">🌧️</span>
+  <span class="lluvia" style="left:10%">💧</span><span class="lluvia" style="left:35%;animation-delay:-1s">💧</span><span class="lluvia" style="left:60%;animation-delay:-2s">💧</span><span class="lluvia" style="left:85%;animation-delay:-.5s">💧</span>
+  <h2 class="reveal">La monita estaba cansada…</h2>
+  <div class="mono reveal" id="m1">🐵<span class="x" id="car1">😐</span><span class="rompe" style="left:-1em;top:.2em">💔</span><span class="rompe" style="right:-1em;top:.4em;animation-delay:1.5s">💔</span></div>
+  <p class="reveal">Estresada y decepcionada. Los hombres le prometieron el mundo y le dejaron solo dolores de cabeza.</p>
+  <p class="reveal">Mueve la barra: ¿cuánto estaba aguantando?</p>
+  <input class="reveal" type="range" id="est" min="0" max="100" value="0">
+  <p id="est-t" style="min-height:3rem"><em>Todavía sonreía por fuera…</em></p>
+</section>
+
+<section class="escena frase"><small>I</small><blockquote data-t="Quien carga solo el mundo termina olvidando que también merece descansar."></blockquote></section>
+
+<section class="escena" id="s2">
+  <h2 class="reveal">Y apareció un monito… muy intenso 🙈</h2>
+  <div class="mono salta reveal" id="m2">🐵<span class="x">💘</span></div>
+  <div class="reveal" id="globos"></div>
+  <p class="reveal">La cansaba, la cansaba y la cansaba. A veces la estresaba de verdad. Pero él no sabía amar a medias: quería hacerla feliz con todo lo que tenía. <small>(toca sus preguntas)</small></p>
+</section>
+
+<section class="escena" id="s3">
+  <h2 class="reveal">Salieron a conversar al mall 🛍️</h2>
+  <div class="camino reveal"><span class="camina">🐵</span><span class="camina b">🐵</span></div>
+  <div class="letrero reveal">🏬 ☕ 🍦 🎡</div>
+  <p class="reveal">Caminaron horas hablando de todo. Por primera vez en mucho tiempo, ella se rió sin darse cuenta. 💞</p>
+</section>
+
+<section class="escena" id="s4">
+  <h2 class="reveal">La tienda de squishies 🧸</h2>
+  <p class="reveal">Aprieta todos los que quieras: hay peluches, postres y unas esponjitas amarillas muy suaves 🧽. ¡Llena la cesta!</p>
+  <div class="estante reveal" id="est4"></div>
+  <div class="estante reveal" id="esp4"></div>
+  <div id="cesta">🧺 <span id="cont"></span></div>
+  <p id="prem"></p>
+</section>
+
+
+<section class="escena" id="s10">
+  <h2 class="reveal">Compartieron un helado 🍦</h2>
+  <p class="reveal">Toca el cono para agregar bolas… ¿hasta cuántas aguanta?</p>
+  <div id="torre"></div><button id="cono">🍦</button>
+  <p id="t10" style="min-height:2rem"></p>
+</section>
+
+<section class="escena frase"><small>II</small><blockquote data-t="Algunos corazones no vienen de lejos: vienen de cerros, de barrancos y de noches sin dormir, solo para llegar."></blockquote></section>
+
+<section class="escena" id="s5">
+  <h2 class="reveal">Él venía de otras tierras ⛰️</h2>
+  <p class="reveal">Toca la pista (o la barra espaciadora) para saltar los barrancos y piedras. ¡Llega hasta ella!</p>
+  <div class="pista reveal" id="pista"><span id="viajero">🐵🎒</span></div>
+  <p id="msgv">Cruzados: <b id="cruz">0</b></p>
+  <button class="btn" id="bsalto">⬆️ Saltar</button>
+</section>
+
+<section class="escena frase"><small>III</small><blockquote data-t="Hay cansancios que no nacen del cuerpo, sino de haber sido fuerte durante demasiado tiempo."></blockquote></section>
+
+<section class="escena" id="s6">
+  <h2 class="reveal">Ella lo hacía todo sola 🌷</h2>
+  <p class="reveal">Trabajar, pagar, cocinar, resolver, aguantar. Toca cada tarea para ver cómo ella la sacaba adelante.</p>
+  <div class="orbita reveal" id="orb"><span class="mono late">🐵<span class="x">🎀</span></span></div>
+  <p id="t6" style="min-height:3rem"></p>
+</section>
+
+<section class="escena" id="s7">
+  <span class="luna">🌙</span>
+  <h2 class="reveal">El monito la miraba y pensaba…</h2>
+  <div class="mono flota reveal">🐵<span class="x">💭</span></div>
+  <p class="reveal">Toca cada pensamiento.</p>
+  <div class="pens reveal" id="pens"></div>
+  <p id="t7" style="min-height:3.5rem"></p>
+</section>
+
+<section class="escena" id="s11">
+  <h2 class="reveal">El primer abrazo 🤗</h2>
+  <p class="reveal">Mantén presionado el botón. Los abrazos de verdad no son rápidos.</p>
+  <div id="cor11">💗</div>
+  <button class="btn" id="b11">🤗 Mantén para abrazar</button>
+  <p id="t11" style="min-height:3rem"></p>
+</section>
+
+<section class="escena frase"><small>IV</small><blockquote data-t="Ayudar no es quitarle el peso al otro: es sostener el otro lado para que ya no pese tanto."></blockquote></section>
+
+<section class="escena" id="s8">
+  <h2 class="reveal">Y en unos meses… 📅</h2>
+  <p class="reveal">Desliza el tiempo y mira cómo cambia todo.</p>
+  <div class="escenario reveal"><span id="el">🐵</span><span id="caja">📦</span><span id="ella">🐵</span></div>
+  <div class="barra reveal"><div id="bElla">ella</div><div id="bEl">él</div></div>
+  <input class="reveal" type="range" id="mes" min="0" max="6" value="0">
+  <p id="mes-l"><b>Hoy</b></p>
+  <p id="txtm"></p>
+</section>
+
+<section class="escena frase"><small>V</small><blockquote data-t="Los meses son puentes: quien espera construyendo ya está llegando."></blockquote></section>
+
+<section class="escena" id="s12">
+  <h2 class="reveal">El jardín de la monita 🌷</h2>
+  <p class="reveal">Toca cada maceta para cuidarla. Mira cómo crece.</p>
+  <div class="jardin" id="jar"></div>
+  <p id="t12" style="min-height:3rem"></p>
+</section>
+
+<section class="escena frase"><small>VI</small><blockquote data-t="Nadie florece por obligación: florecemos cuando alguien cuida el jardín junto a nosotros."></blockquote></section>
+
+<section class="escena" id="s13">
+  <h2>Pide un deseo para ella 🌠</h2>
+  <p>Toca el cielo todas las veces que quieras.</p>
+  <div id="lista13"></div>
+</section>
+
+<section class="escena" id="s14">
+  <h2 class="reveal">Las promesas del monito 🤝</h2>
+  <p class="reveal">Toca cada una para sellarla.</p>
+  <div id="proms"></div>
+  <p id="t14" style="min-height:3rem"></p>
+</section>
+
+<section class="escena frase"><small>VII</small><blockquote data-t="Amar es elegir, cada día, el lugar donde quieres que tu vida aterrice."></blockquote></section>
+
+<section class="escena" id="s15">
+  <span class="cn" style="left:10%;top:10%">☁️</span><span class="cn" style="left:60%;top:20%">☁️</span><span class="cn" style="left:35%;top:6%">☁️</span>
+  <span id="av">✈️</span>
+  <h2 class="reveal" style="position:relative">Otro continente 🌍</h2>
+  <p class="reveal" style="position:relative;background:rgba(255,255,255,.7);padding:.8rem;border-radius:1rem">Un lugar nuevo, sin prisas, donde ella pueda por fin respirar.</p>
+  <button class="btn" id="bav" style="position:relative">✈️ Despegar</button>
+  <p id="t15" style="position:relative;font-weight:bold;min-height:3rem"></p>
+</section>
+
+<section class="escena" id="s9">
+  <h2 class="reveal">Una carta para la monita 💌</h2>
+  <p class="reveal">Ábrela con cuidado.</p>
+  <div id="sobre">💌</div>
+  <div id="carta">
+    Mi monita,<br><br>
+    Sé que has hecho todo sola. Que te cansaste de esperar a alguien que no llegaba, y que aprendiste a cargar el mundo con tus propias manos.<br><br>
+    Sé que a veces soy demasiado: demasiadas preguntas, demasiada prisa por verte bien. Es que no sé querer a medias. Pero estoy aprendiendo a hacerlo con calma y con ternura.<br><br>
+    Crucé cerros y barrancos para llegar hasta ti, y lo volvería a hacer. Y en unos meses voy a estar a tu lado, de verdad, para ayudarte con todo lo que hoy llevas sola.<br><br>
+    No quiero que seas fuerte sola nunca más. Quiero que descanses. Yo sostengo el otro lado.<br><br>
+    Tu monito 🐵💛
+  </div>
+  <p id="fin" style="opacity:.8"></p>
+</section>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let ac;
+function nota(f=660){try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.12,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.5);o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+.5)}catch(e){}}
+function lluvia(n=14,set=['💖','💕','💗','✨','🐵'],x){for(let i=0;i<n;i++){const c=document.createElement('span');c.className='corazon';c.textContent=set[Math.random()*set.length|0];c.style.left=(x??Math.random()*100)+'vw';c.style.bottom='-2rem';c.style.fontSize=(1+Math.random()*2)+'rem';c.style.animationDuration=(3+Math.random()*3)+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),6500)}}
+
+// scroll: aparecer, barra, frases
+const tipo=el=>{if(el.dataset.d)return;el.dataset.d=1;const t=el.dataset.t;let i=0;const iv=setInterval(()=>{el.firstChild?el.firstChild.nodeValue=t.slice(0,++i):el.append(t.slice(0,++i));if(i>=t.length){clearInterval(iv);el.style.setProperty('--x',0)}},45)};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');const q=e.target.querySelector('blockquote');q&&tipo(q)}}),{threshold:.35});
+$$('.escena').forEach(s=>io.observe(s));
+addEventListener('scroll',()=>{$('#prog').style.width=scrollY/(document.body.scrollHeight-innerHeight)*100+'%'});
+// estela de corazones
+let last=0;addEventListener('pointermove',e=>{if(Date.now()-last<70)return;last=Date.now();const s=document.createElement('span');s.className='estela';s.textContent=['💗','✨','💕'][Math.random()*3|0];s.style.left=e.clientX+'px';s.style.top=e.clientY+'px';s.style.fontSize='1rem';document.body.appendChild(s);setTimeout(()=>s.remove(),1000)});
+$$('.mono').forEach(m=>m.addEventListener('click',()=>{lluvia(14);nota(520+Math.random()*300)}));
+// estrellas en frases
+$$('.frase').forEach(f=>{for(let i=0;i<35;i++){const s=document.createElement('span');s.className='estrella';const t=1+Math.random()*3;s.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;width:${t}px;height:${t}px;animation-delay:${Math.random()*3}s`;f.prepend(s)}});
+
+// 1 estrés
+const niv=[[0,'Todavía sonreía por fuera…','😐'],[25,'Respondía mensajes con el corazón apretado.','😕'],[50,'Ya no dormía bien. Ya no esperaba nada.','😩'],[75,'Se decía a sí misma: "puedo con todo".','😫'],[95,'Y por dentro, estaba agotada. 💔','😭']];
+$('#est').addEventListener('input',e=>{const v=+e.target.value,m=$('#m1');m.style.setProperty('--t',v);m.style.animationPlayState=v>10?'running':'paused';const n=[...niv].reverse().find(x=>v>=x[0]);$('#est-t').innerHTML='<em>'+n[1]+'</em>';$('#car1').textContent=n[2]});
+// 2 globos
+['¿Ya comiste? 🍌','¿Estás bien? ¿Segura?','¿Te escribo otra vez? 📱','¡Quiero hacerte feliz! ✨','¿Y si te llevo a pasear? 🌳','Yo te ayudo, ¿sí? 🫶'].forEach(t=>{const b=document.createElement('span');b.className='globo';b.textContent=t;b.onclick=()=>{b.textContent='💞 '+b.textContent;lluvia(6,['💞','💕']);nota(700)};$('#globos').append(b)});
+// 4 squishies
+let tot=0;const cesta=[];const premios={10:'🎉 ¡10 squishies! Ya eres coleccionista',25:'🌟 ¡25! La monita ya se está riendo',50:'💖 ¡50! Tienda vacía, corazón lleno',100:'👑 ¡100! Eres la reina de los squishies'};
+function sumar(e){tot++;cesta.push(e);$('#cont').textContent=cesta.slice(-12).join(' ')+' ('+tot+')';nota(380+(tot%12)*50);if(tot%4==0)lluvia(8,['🧸','💖',e]);if(premios[tot]){$('#prem').textContent=premios[tot];lluvia(30,['🧽','💖','🫧'])}}
+['🍑','🧁','🐱','🍙','🦄','🍓','🐻','🍩','🐰','🍉','🐼','🍰','🦊','🥑','🐸','🍪','🐥','🍒','🐙','🍕'].forEach(e=>{const b=document.createElement('button');b.className='sq';b.textContent=e;b.onclick=()=>sumar(e);$('#est4').append(b)});
+for(let i=0;i<6;i++){const d=document.createElement('button');d.className='esp';d.innerHTML='<i class="o1"></i><i class="o2"></i><i class="o3"></i><span class="oj"><b></b><b></b></span><span class="bo"></span>';d.style.setProperty('--r',(i*6-15)+'deg');d.onclick=()=>{sumar('🧽');lluvia(5,['🫧'],d.getBoundingClientRect().left/innerWidth*100)};$('#esp4').append(d)}
+// 5 juego
+(function(){let j=false,obs=[],cr=0,run=false,v=$('#viajero'),p=$('#pista'),sp=3;
+function nuevo(){const o=document.createElement('span');o.className='obs';o.textContent=['🪨','🌵','🕳️'][Math.random()*3|0];o.dataset.x=p.clientWidth+20;p.append(o);obs.push(o)}
+function salto(){if(j)return;j=true;v.classList.add('up');nota(800);setTimeout(()=>{v.classList.remove('up');j=false},650)}
+$('#bsalto').onclick=salto;p.onclick=salto;addEventListener('keydown',e=>{if(e.code==='Space'&&run){e.preventDefault();salto()}});
+new IntersectionObserver(es=>run=es[0].isIntersecting).observe(p);
+let t=0;(function loop(){if(run){t++;if(t%110===0)nuevo();const vx=v.offsetLeft;obs.forEach(o=>{o.dataset.x-=sp;o.style.left=o.dataset.x+'px';const x=+o.dataset.x;if(!o.d&&x<vx+35&&x>vx-25&&!j){o.d=1;o.style.opacity=.3;$('#msgv').innerHTML='Se tropezó… pero se levantó 💪 Cruzados: <b id="cruz">'+cr+'</b>'}if(!o.c&&x<vx-30){o.c=1;if(!o.d){cr++;$('#msgv').innerHTML='¡Bien! Cruzados: <b id="cruz">'+cr+'</b>';if(cr%5==0){lluvia(12,['⛰️','💖']);$('#msgv').innerHTML+=' — ¡cada vez más cerca de ella! 💕'}}}if(x<-60){o.remove();obs=obs.filter(a=>a!==o)}})}requestAnimationFrame(loop)})()})();
+// 6 tareas
+(function(){const ts=['💼 Trabajar','🧾 Pagar cuentas','🍳 Cocinar','🧹 Limpiar','🧠 Resolver todo','🫥 Aguantar sola','🚌 Moverse sola'],fr=['Y lo hizo sola, sin quejarse.','Sola, otra vez. Y salió adelante.','Nadie le preguntó si estaba cansada.','Se levantó otra vez, sin aplausos.'];let h=0;
+ts.forEach((t,i)=>{const b=document.createElement('button');b.className='tarea';b.textContent=t;b.style.setProperty('--a',(360/ts.length*i)+'deg');b.onclick=()=>{if(b.classList.contains('hecha'))return;b.classList.add('hecha');h++;nota(450+h*50);$('#t6').textContent=h==ts.length?'Hizo todo sola. Qué fuerte. Qué cansada. 🥺🌷':fr[h%fr.length];if(h==ts.length)lluvia(18,['🌷','💗'])};$('#orb').append(b)})})();
+// 7 pensamientos
+(function(){const ps=[['Ella paga todo sola…','Yo quiero ayudarla con los gastos 💸'],['Ella cocina sola…','Yo quiero cocinar para ella 🍲'],['Ella resuelve todo sola…','Yo quiero resolver con ella 🧩'],['Ella nunca descansa…','Yo quiero cuidar su descanso 🛏️'],['Ella ya no confía…','Yo quiero ganarme su confianza, despacio 🌱']];let n=0;
+ps.forEach(p=>{const b=document.createElement('button');b.textContent=p[0];b.onclick=()=>{if(b.classList.contains('on'))return;b.classList.add('on');b.textContent=p[1];n++;nota(500+n*80);if(n==ps.length){$('#t7').innerHTML='<b>Quiero ayudarla en todo. Y en unos meses, lo voy a hacer.</b> 🌙💛';lluvia(20,['⭐','💛','💫'])}};$('#pens').append(b)})})();
+// 8 meses
+(function(){const tx=['Hoy ella lo lleva todo. Él trabaja, ahorra y se prepara para llegar.','Mes 1: él empieza a ahorrar para ayudarla con los gastos.','Mes 2: aprende, se organiza y no se rinde.','Mes 3: ya comparte con ella algunos pesos pequeños.','Mes 4: la caja empieza a ser de los dos.','Mes 5: casi llegó. Ella ya respira un poco más.','Mes 6: ya no carga sola. Ahora el peso se reparte. 💞'];
+$('#mes').addEventListener('input',e=>{const m=+e.target.value,pct=100-m*8.3;$('#mes-l').innerHTML='<b>'+(m?'Mes '+m:'Hoy')+'</b>';$('#txtm').textContent=tx[m];$('#bElla').style.width=pct+'%';$('#el').style.left=(4+m*10)+'%';const ez=$('#el').offsetLeft;$('#caja').style.left=(m==0?'auto':(4+m*10+10)+'%');$('#caja').style.right=m==0?'6%':'auto';$('#caja').textContent=m>=6?'📦💞':'📦';$('#ella').style.transform='scale('+(1+m*.03)+') rotate('+(m*-2)+'deg)';nota(300+m*70);if(m==6)lluvia(30,['💞','🏡','✈️','🌍'])});
+$('#bElla').style.width='100%'})();
+// 10 helado
+(function(){let n=0;$('#cono').onclick=()=>{const s=document.createElement('span');s.textContent=['🍨','🍧','🍡'][n%3];$('#torre').append(s);n++;nota(400+n*70);if(n>=7){$('#t10').textContent='¡Se cayó todo! 😂 Se rieron hasta llorar.';lluvia(18,['😂','🍦','💕']);setTimeout(()=>{$('#torre').innerHTML='';n=0;$('#t10').textContent=''},2200)}else $('#t10').textContent=n+' bolas… '+(n>4?'¡cuidado! 😳':'')}})();
+// 11 abrazo
+(function(){let v=0,iv,b=$('#b11');const msg=['','Despacito…','Sigue…','Casi…','Un poco más…'];
+function ini(e){e.preventDefault();clearInterval(iv);iv=setInterval(()=>{v=Math.min(100,v+2);$('#cor11').style.fontSize=(3+v*.07)+'rem';$('#t11').textContent=msg[Math.min(4,v/25|0)];if(v%20==0)nota(300+v*4);if(v>=100){clearInterval(iv);$('#t11').innerHTML='<b>Y por un momento, ella dejó de cargar todo. 🥹</b>';lluvia(35,['🤗','💗','💞'])}},40)}
+function fin(){clearInterval(iv);if(v<100){iv=setInterval(()=>{v=Math.max(0,v-4);$('#cor11').style.fontSize=(3+v*.07)+'rem';if(!v)clearInterval(iv)},40)}}
+b.addEventListener('pointerdown',ini);['pointerup','pointerleave','pointercancel'].forEach(t=>b.addEventListener(t,fin))})();
+// 12 jardín
+(function(){const et=['🪴','🌱','🌿','🌷'];let g=0;for(let i=0;i<8;i++){const b=document.createElement('button');b.className='mata';b.textContent='🪴';let s=0;b.onclick=()=>{if(s>=3)return;s++;b.textContent=et[s];nota(420+s*120);if(s==3){g++;lluvia(6,['🌸','🦋']);if(g==8){$('#t12').innerHTML='<b>Así florece alguien cuando por fin la cuidan. 🌷💛</b>';lluvia(40,['🌷','🌸','🦋','🌻'])}}};$('#jar').append(b)}})();
+// 13 deseos
+(function(){const w=['Que descanse sin culpa 🌙','Que nadie vuelva a romperle el corazón 💔➡️💖','Que se ría mucho, mucho 😂','Que no cargue sola nunca más 🫶','Que llegue pronto el día en que todo pese menos ✨','Que se sienta elegida, cada día 🌹'];let i=0;
+$('#s13').addEventListener('pointerdown',e=>{if(e.target.closest('h2,p'))return;const s=document.createElement('span');s.className='deseo';s.textContent='⭐';s.style.left=e.clientX+'px';s.style.top=(e.clientY-$('#s13').getBoundingClientRect().top)+'px';$('#s13').append(s);setTimeout(()=>s.remove(),1400);const l=document.createElement('div');l.textContent=w[i++%w.length];$('#lista13').append(l);if($('#lista13').children.length>4)$('#lista13').firstChild.remove();nota(700+Math.random()*400)})})();
+// 14 promesas
+(function(){const ps=['Escucharte sin apuro','Respetar tus tiempos','Ayudarte con los gastos, de verdad','Estar cuando estés cansada','Ser intenso solo con cariño','Cuidar tus sueños como si fueran míos'];let n=0;
+ps.forEach(t=>{const b=document.createElement('button');b.className='prom';b.textContent=t;b.onclick=()=>{if(b.classList.contains('ok'))return;b.classList.add('ok');n++;nota(500+n*70);if(n==ps.length){$('#t14').innerHTML='<b>Promesas selladas. 💍</b>';lluvia(35,['🤝','💛','✨'])}};$('#proms').append(b)})})();
+// 15 avión
+$('#bav').onclick=()=>{const a=$('#av');a.classList.remove('vuela');void a.offsetWidth;a.classList.add('vuela');nota(300);$('#t15').textContent='Cada mes está un poco más cerca. 🌍💞';setTimeout(()=>lluvia(20,['✈️','🌍','💞']),4500)};
+// 9 carta
+$('#sobre').onclick=()=>{$('#sobre').classList.add('abierto');$('#carta').classList.add('v');nota(880);setTimeout(()=>lluvia(40,['💛','💌','✨','🐵']),700);setTimeout(()=>$('#fin').textContent='Fin… o mejor dicho: el comienzo. 🌍💞',1800)};
+</script>
+</body>
+</html>
